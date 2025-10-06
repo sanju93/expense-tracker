@@ -7,9 +7,11 @@ import { ExpensesContext } from "../store/expenses-context";
 import ManageExpenseForm from "../components/ManageExpense/ManageExpenseForm";
 
 function ManageExpenses({ route, navigation }) {
-  const { addExpenses, deleteExpenses, updateExpenses } =
+  const { addExpenses, deleteExpenses, updateExpenses, expenses } =
     useContext(ExpensesContext);
   const expenseId = route.params?.expenseId;
+
+  const selectedExpense = expenses.find((expense) => expense.id === expenseId);
 
   useLayoutEffect(() => {
     navigation.setOptions({
@@ -26,34 +28,24 @@ function ManageExpenses({ route, navigation }) {
     navigation.goBack();
   }
 
-  function confirmHandler() {
+  function confirmHandler(expenseData) {
     if (expenseId) {
-      updateExpenses(expenseId, {
-        description: "a rolex watch",
-        amount: 78.0,
-        date: new Date(),
-      });
+      updateExpenses(expenseId, expenseData);
     } else {
-      addExpenses({
-        date: new Date(),
-        description: "A shoe",
-        amount: 900.0,
-      });
+      addExpenses(expenseData);
     }
     navigation.goBack();
   }
 
   return (
     <View style={styles.container}>
-      <ManageExpenseForm />
-      <View style={styles.buttons}>
-        <Button style={styles.button} mode={"flat"} onPress={cancelHandler}>
-          Cancel
-        </Button>
-        <Button style={styles.button} onPress={confirmHandler}>
-          {expenseId ? "Update" : "Add"}
-        </Button>
-      </View>
+      <ManageExpenseForm
+        cancelHandler={cancelHandler}
+        confirmHandler={confirmHandler}
+        expenseId={expenseId}
+        defaultValues={selectedExpense}
+      />
+
       {expenseId && (
         <View style={styles.deleteContainer}>
           <IconButton
@@ -82,14 +74,5 @@ const styles = StyleSheet.create({
     borderTopWidth: 2,
     borderTopColor: GlobalStyles.colors.primary200,
     alignItems: "center",
-  },
-
-  buttons: {
-    flexDirection: "row",
-    justifyContent: "center",
-  },
-  button: {
-    minWidth: 120,
-    marginHorizontal: 8,
   },
 });
