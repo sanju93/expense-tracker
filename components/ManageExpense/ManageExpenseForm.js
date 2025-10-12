@@ -38,7 +38,7 @@ function ManageExpenseForm({
     const dateValid =
       new Date(inputValues.date.value).toString() !== "Invalid Date";
     const descriptionValid = inputValues.description.value.trim().length > 0;
-
+    console.log(new Date(inputValues.date.value));
     if (!amountValid || !dateValid || !descriptionValid) {
       // Alert.alert("Invalid Information", "Please Fill the form Coorect Way");
 
@@ -56,9 +56,9 @@ function ManageExpenseForm({
     }
 
     confirmHandler({
-      amount: +inputValues.amount,
-      date: new Date(inputValues.date),
-      description: inputValues.description,
+      amount: +inputValues.amount.value,
+      date: new Date(inputValues.date.value),
+      description: inputValues.description.value,
     });
   }
 

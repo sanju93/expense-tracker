@@ -5,6 +5,7 @@ import IconButton from "../components/UI/IconButton";
 import Button from "../components/UI/Button";
 import { ExpensesContext } from "../store/expenses-context";
 import ManageExpenseForm from "../components/ManageExpense/ManageExpenseForm";
+import { getExpenses, storeExpenses } from "../utils/http";
 
 function ManageExpenses({ route, navigation }) {
   const { addExpenses, deleteExpenses, updateExpenses, expenses } =
@@ -32,6 +33,7 @@ function ManageExpenses({ route, navigation }) {
     if (expenseId) {
       updateExpenses(expenseId, expenseData);
     } else {
+      storeExpenses(expenseData);
       addExpenses(expenseData);
     }
     navigation.goBack();
